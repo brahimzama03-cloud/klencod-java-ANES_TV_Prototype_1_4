@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08131f">
+<meta name="description" content="ANES TV - دليل القنوات الرياضية والترفيهية من المصادر الرسمية">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ANES TV</title>
+<style>
+:root{--bg:#07111d;--panel:#101e2d;--panel2:#142638;--text:#f4f7fb;--muted:#9fb0c1;--green:#19c37d;--line:#24394b;--gold:#f4bd50}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#15364a 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:18px 18px 12px;position:sticky;top:0;z-index:5;background:#07111deF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#19c37d,#087b72);display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 8px 24px #19c37d33}.brand strong{font-size:20px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.2px}
+select,input{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px;font:inherit;outline:none}select{max-width:125px}
+main{max-width:980px;margin:auto;padding:18px 16px 90px}.hero{border:1px solid #245344;background:linear-gradient(120deg,#123e36,#102738 70%);border-radius:22px;padding:20px;position:relative;overflow:hidden}.hero:after{content:"▶";position:absolute;font-size:130px;opacity:.06;left:20px;top:-12px}.eyebrow{color:#8de8bc;font-size:12px;font-weight:700;letter-spacing:1px}.hero h1{font-size:27px;margin:8px 0}.hero p{color:#c0d2dc;max-width:520px;margin:0 0 15px;line-height:1.7}.pill{display:inline-block;background:#19c37d22;color:#a5f3cb;border:1px solid #19c37d66;padding:6px 10px;border-radius:99px;font-size:11px}
+.searchrow{display:flex;gap:9px;margin:18px 0 14px}.searchrow input{flex:1;min-width:0}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.filters{display:flex;gap:8px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.filter{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:99px;font:inherit;font-size:12px}.filter.active{background:var(--green);color:#062016;border-color:var(--green);font-weight:800}.filter .cat-icon{font-size:17px;display:block;margin-bottom:3px}.filter{min-width:76px;text-align:center;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.channel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:13px;min-width:0}.ch-top{display:flex;align-items:center;gap:10px}.ch-logo{width:42px;height:42px;border-radius:13px;background:#20384a;display:grid;place-items:center;font-size:19px;font-weight:800;color:#a7e9cd;flex:none}.ch-name{font-weight:750;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ch-meta{font-size:11px;color:var(--muted);margin-top:3px}.ch-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px;gap:6px}.watch{background:var(--green);color:#052117;text-decoration:none;border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px}.fav{border:1px solid var(--line);background:transparent;color:var(--gold);border-radius:10px;padding:7px 10px;font-size:16px}
+.notice{margin-top:18px;border:1px solid #6d5525;background:#3a2b102e;border-radius:14px;padding:12px;color:#e9d5a6;font-size:12px;line-height:1.7}.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);background:var(--panel);border-radius:15px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#091522f2;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding:8px 8px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}nav button{flex:1;max-width:180px;background:none;border:0;color:var(--muted);font:inherit;font-size:11px;padding:5px}nav button span{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:var(--green)}
+footer{text-align:center;color:#71869a;font-size:11px;margin:25px 0 5px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:28px}.hero h1{font-size:34px}}
+
+#playerLayer{position:fixed;inset:0;z-index:50;background:#000;display:none;flex-direction:column}
+#playerLayer.open{display:flex}
+.playerHead{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#101820;color:#fff}
+.playerHead strong{font-size:14px}
+.playerHead button{border:0;border-radius:10px;background:#263746;color:#fff;padding:9px 13px;font:inherit}
+.playerFrame{border:0;width:100%;height:calc(100% - 54px);background:#000;flex:1}
+.playerFallback{color:#fff;text-align:center;padding:22px;line-height:1.8}
+.playerFallback a{display:inline-block;margin-top:10px;background:#19c37d;color:#062016;text-decoration:none;padding:10px 16px;border-radius:10px;font-weight:800}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">AT</div><div><strong>ANES TV</strong><small>SPORT • ENTERTAINMENT • LIVE</small></div></div>
+<select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></div></header>
+<main>
+<section class="hero"><div class="eyebrow" id="eyebrow">منصة القنوات العالمية</div><h1 id="heroTitle">كل عالم التلفزيون في مكان واحد</h1><p id="heroText">اكتشف القنوات الرياضية والترفيهية من مصادرها الرسمية. افتح البث أو الموقع الرسمي للقناة.</p><span class="pill" id="officialPill">مصادر رسمية فقط</span></section>
+<div class="searchrow"><input id="search" type="search" placeholder="ابحث عن قناة أو دولة..." aria-label="Search"><select id="region"><option value="all">كل الدول</option><option value="international">عالمية</option><option value="fr">فرنسا</option><option value="qa">قطر</option><option value="us">أمريكا</option><option value="de">ألمانيا</option></select></div>
+<div class="filters" id="filters"></div>
+<div class="sectionhead"><h2 id="listTitle">القنوات المتاحة</h2><span class="muted" id="count"></span></div>
+<div class="grid" id="channels"></div>
+<div class="notice" id="notice">تنبيه: ANES TV لا يفك تشفير القنوات ولا يستضيف محتوى محمياً. عند الضغط على «فتح القناة» تظهر شاشة تشغيل داخل ANES TV. قد تمنع بعض المواقع تضمين البث؛ عندها استخدم زر فتح المصدر الرسمي. التشغيل المباشر الكامل يحتاج رابط بث رسمي قابل للتضمين.</div>
+<footer>ANES TV · Prototype 1.4 · In-app channel screen</footer>
+</main>
+
+<section id="playerLayer" aria-label="مشغل القناة">
+  <div class="playerHead">
+    <strong id="playerTitle">ANES TV</strong>
+    <button id="closePlayer" type="button">✕ إغلاق</button>
+  </div>
+  <iframe id="playerFrame" class="playerFrame" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <div id="playerFallback" class="playerFallback" hidden>
+    قد تمنع القناة تشغيل البث داخل التطبيق. يمكنك فتح المصدر الرسمي مباشرة.
+    <br><a id="officialOpen" href="#" target="_blank" rel="noopener">فتح الموقع الرسمي</a>
+  </div>
+</section>
+
+<nav><button class="active" data-tab="all"><span>📺</span><b id="navHome">البث التلفزيوني</b></button><button data-tab="events"><span>⚽</span><b id="navEvents">المباريات</b></button><button data-tab="fav"><span>⭐</span><b id="navFav">المفضلة</b></button></nav>
+<script>
+const data=[
+{id:"france24",name:"France 24",category:"news",region:"fr",type:"free",icon:"F24",url:"https://www.france24.com/en/live",desc:{ar:"أخبار وبث مباشر",fr:"Actualités en direct",en:"News and live stream"}},
+{id:"aljazeera",name:"Al Jazeera",category:"news",region:"international",type:"free",icon:"AJ",url:"https://www.aljazeera.com/live",desc:{ar:"أخبار عالمية",fr:"Actualités internationales",en:"International news"}},
+{id:"euronews",name:"Euronews",category:"news",region:"international",type:"free",icon:"EU",url:"https://www.euronews.com/live",desc:{ar:"أخبار أوروبية وعالمية",fr:"Actualités européennes et mondiales",en:"European and world news"}},
+{id:"skynews",name:"Sky News",category:"news",region:"international",type:"free",icon:"SKY",url:"https://news.sky.com/watch-live",desc:{ar:"أخبار مباشرة",fr:"Actualités en direct",en:"Live news"}},
+{id:"nasa",name:"NASA+",category:"doc",region:"us",type:"free",icon:"🚀",url:"https://plus.nasa.gov/",desc:{ar:"علوم وفضاء",fr:"Science et espace",en:"Science and space"}},
+{id:"dw",name:"DW",category:"news",region:"de",type:"free",icon:"DW",url:"https://www.dw.com/en/live-tv/s-100825",desc:{ar:"أخبار وبرامج",fr:"Actualités et programmes",en:"News and programmes"}},
+{id:"bein",name:"beIN SPORTS",category:"sport",region:"qa",type:"paid",icon:"beIN",url:"https://www.beinsports.com/",desc:{ar:"رياضة واشتراكات رسمية",fr:"Sport et abonnement officiel",en:"Sports, official subscription"}},
+{id:"dazn",name:"DAZN",category:"sport",region:"international",type:"paid",icon:"D",url:"https://www.dazn.com/",desc:{ar:"منصة رياضية باشتراك",fr:"Plateforme sportive par abonnement",en:"Sports subscription platform"}},
+{id:"espn",name:"ESPN",category:"sport",region:"us",type:"paid",icon:"ESPN",url:"https://www.espn.com/watch/",desc:{ar:"رياضة عبر المنصة الرسمية",fr:"Sport via la plateforme officielle",en:"Sports via official platform"}},
+{id:"eurosport",name:"Eurosport",category:"sport",region:"fr",type:"paid",icon:"EU",url:"https://www.eurosport.com/",desc:{ar:"رياضات متنوعة",fr:"Sports variés",en:"Multi-sport coverage"}},
+{id:"mbc",name:"MBC",category:"ent",region:"international",type:"free",icon:"M",url:"https://www.mbc.net/",desc:{ar:"قنوات وبرامج ترفيهية",fr:"Chaînes et divertissement",en:"Entertainment channels and shows"}},
+{id:"rotana",name:"Rotana",category:"ent",region:"international",type:"free",icon:"R",url:"https://www.rotana.net/",desc:{ar:"موسيقى وأفلام وترفيه",fr:"Musique, films et divertissement",en:"Music, movies and entertainment"}},
+{id:"shahid",name:"Shahid",category:"ent",region:"international",type:"paid",icon:"ش",url:"https://shahid.mbc.net/",desc:{ar:"منصة مشاهدة باشتراك",fr:"Plateforme de streaming",en:"Streaming subscription platform"}},
+{id:"discovery",name:"Discovery",category:"doc",region:"international",type:"paid",icon:"D+",url:"https://www.discovery.com/",desc:{ar:"وثائقيات وبرامج",fr:"Documentaires et émissions",en:"Documentaries and shows"}}
+];
+const words={
+ar:{eyebrow:"منصة القنوات العالمية",heroTitle:"كل عالم التلفزيون في مكان واحد",heroText:"اكتشف القنوات الرياضية والترفيهية من مصادرها الرسمية. افتح البث أو الموقع الرسمي للقناة.",pill:"مصادر رسمية فقط",search:"ابحث عن قناة أو دولة...",all:"الكل",sport:"رياضة",ent:"ترفيه",news:"أخبار",doc:"وثائقيات",movies:"أفلام",kids:"أطفال",music:"موسيقى",list:"القنوات المتاحة",home:"البث التلفزيوني",navEvents:"المباريات",navSport:"رياضة",navEnt:"ترفيه",fav:"المفضلة",watch:"فتح القناة",free:"مجانية / مفتوحة",paid:"اشتراك رسمي",empty:"لا توجد قنوات مطابقة",notice:"تنبيه: ANES TV لا يفك تشفير القنوات ولا يستضيف محتوى محمياً. عند الضغط على «فتح القناة» تظهر شاشة تشغيل داخل ANES TV. قد تمنع بعض المواقع تضمين البث؛ عندها استخدم زر فتح المصدر الرسمي. التشغيل المباشر الكامل يحتاج رابط بث رسمي قابل للتضمين.",count:"قناة"},
+fr:{eyebrow:"Annuaire TV international",heroTitle:"La télévision du monde, au même endroit",heroText:"Découvrez les chaînes sportives et de divertissement depuis leurs sources officielles.",pill:"Sources officielles uniquement",search:"Rechercher une chaîne ou un pays...",all:"Tout",sport:"Sport",ent:"Divertissement",news:"Actualités",doc:"Documentaires",movies:"Films",kids:"Enfants",music:"Musique",list:"Chaînes disponibles",home:"TV en direct",navEvents:"Matchs",navSport:"Sport",navEnt:"Loisirs",fav:"Favoris",watch:"Ouvrir",free:"Gratuite / ouverte",paid:"Abonnement officiel",empty:"Aucune chaîne trouvée",notice:"Note : ANES TV ne contourne aucun chiffrement et n'héberge aucun contenu protégé. Les chaînes payantes s'ouvrent sur leurs plateformes officielles avec un abonnement valide.",count:"chaînes"},
+en:{eyebrow:"Global TV directory",heroTitle:"The world of TV in one place",heroText:"Discover sports and entertainment channels from their official sources.",pill:"Official sources only",search:"Search channels or countries...",all:"All",sport:"Sports",ent:"Entertainment",news:"News",doc:"Documentaries",movies:"Movies",kids:"Kids",music:"Music",list:"Available channels",home:"Live TV",navEvents:"Matches",navSport:"Sports",navEnt:"Entertainment",fav:"Favorites",watch:"Open channel",free:"Free / open",paid:"Official subscription",empty:"No matching channels",notice:"Notice: ANES TV does not bypass encryption or host protected content. Paid channels open through their official apps or websites and require a valid subscription.",count:"channels"}
+};
+let lang="ar",tab="all",filter="all";let favorites=JSON.parse(localStorage.getItem("anesFavs")||"[]");
+const $=id=>document.getElementById(id);
+function tr(k){return words[lang][k]||k}
+function categoryLabel(c){return tr(c)}
+
+function openChannelPlayer(channelId){
+ const channel=data.find(c=>c.id===channelId); if(!channel)return;
+ const layer=$("playerLayer"), frame=$("playerFrame"), fallback=$("playerFallback"), official=$("officialOpen");
+ $("playerTitle").textContent=channel.name+" · ANES TV";
+ official.href=channel.url;
+ fallback.hidden=true;
+ frame.style.display="block";
+ frame.src=channel.url;
+ layer.classList.add("open");
+ document.body.style.overflow="hidden";
+ // Some official sites prohibit embedding. Keep a clear official-site fallback.
+ window.setTimeout(()=>{
+   if(layer.classList.contains("open")){
+     fallback.hidden=false;
+   }
+ },4500);
+}
+function closeChannelPlayer(){
+ $("playerLayer").classList.remove("open");
+ $("playerFrame").src="about:blank";
+ $("playerFrame").style.display="block";
+ $("playerFallback").hidden=true;
+ document.body.style.overflow="";
+}
+$("closePlayer").onclick=closeChannelPlayer;
+$("playerLayer").addEventListener("click",e=>{if(e.target===$("playerLayer"))closeChannelPlayer()});
+
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ ["eyebrow","heroTitle","heroText","officialPill","listTitle","navHome","navSport","navEnt","navFav","notice"].forEach((id,i)=>{let keys=["eyebrow","heroTitle","heroText","pill","list","home","navSport","navEnt","fav","notice"];$(id).textContent=tr(keys[i])});
+ $("search").placeholder=tr("search");
+ const cats=["all","sport","news","ent","movies","doc","kids","music"];
+ const catIcons={all:"🌐",sport:"⚽",news:"📰",ent:"🎭",movies:"🎬",doc:"🌍",kids:"🧸",music:"🎵"};
+ $("filters").innerHTML=cats.map(c=>`<button class="filter ${filter===c?"active":""}" data-filter="${c}"><span class="cat-icon">${catIcons[c]}</span>${tr(c)}</button>`).join("");
+ let q=$("search").value.toLowerCase(),region=$("region").value;
+ let items=data.filter(x=>(tab!=="events")&&(filter==="all"||x.category===filter||(filter==="movies"&&x.id==="shahid")||(filter==="kids"&&x.id==="spacetoon")||(filter==="music"&&["rotana"].includes(x.id)))&&(tab==="all"||tab==="fav"&&favorites.includes(x.id)||tab==="sport"&&x.category==="sport"||tab==="ent"&&["ent","doc","news"].includes(x.category))&&(region==="all"||x.region===region)&&(x.name.toLowerCase().includes(q)||x.desc[lang].toLowerCase().includes(q)));
+ $("channels").innerHTML=items.length?items.map(x=>`<article class="channel"><div class="ch-top"><div class="ch-logo">${x.icon}</div><div style="min-width:0"><div class="ch-name">${x.name}</div><div class="ch-meta">${x.desc[lang]}</div></div></div><div class="ch-bottom"><button class="watch" type="button" data-watch="${x.id}">${tr("watch")} ▶</button><button class="fav" data-fav="${x.id}" aria-label="favorite">${favorites.includes(x.id)?"★":"☆"}</button></div><div class="ch-meta" style="margin-top:9px">${tr(x.type)} · ${categoryLabel(x.category)}</div></article>`).join(""):`<div class="empty">${tr("empty")}</div>`;
+ $("count").textContent=items.length+" "+tr("count");
+ document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});
+ document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{let id=b.dataset.fav;favorites=favorites.includes(id)?favorites.filter(v=>v!==id):[...favorites,id];localStorage.setItem("anesFavs",JSON.stringify(favorites));render()});
+ document.querySelectorAll("[data-watch]").forEach(b=>b.onclick=()=>openChannelPlayer(b.dataset.watch));
+}
+$("lang").onchange=e=>{lang=e.target.value;render()};$("search").oninput=render;$("region").onchange=render;
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");tab=b.dataset.tab;filter="all";render();if(tab==="events"){$("channels").innerHTML=`<div class="empty">⚽<br><strong>${lang==="ar"?"المباريات المباشرة":lang==="fr"?"Matchs en direct":"Live matches"}</strong><br>${lang==="ar"?"سيتم ربط النتائج والمواعيد المباشرة في تحديث لاحق.":lang==="fr"?"Les scores et calendriers seront ajoutés prochainement.":"Live scores and fixtures will be added in a later update."}</div>`;$("count").textContent=""}});
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "ANES TV",
+  "short_name": "ANES TV",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07111d",
+  "theme_color": "#08131f",
+  "description": "Official sports and entertainment TV directory",
+  "icons": []
+}
